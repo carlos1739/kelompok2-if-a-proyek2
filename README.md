@@ -3,8 +3,7 @@
 Kelompok **Kelompok 2**, kelas **IF-A**. Proyek ini melanjutkan klasifikasi
 16 kelas buah dari Proyek 1 (delapan jenis buah, masing-masing segar/busuk).
 Pengembangan yang direncanakan: fine-tuning MobileNetV2, pembanding
-EfficientNetB0, interpretasi LIME/Grad-CAM, dan leave-one-fruit-out untuk
-klasifikasi biner segar/busuk.
+EfficientNetB0, serta evaluasi dan Explainable AI sesuai RTM.
 
 ## Status saat ini
 
@@ -13,9 +12,6 @@ klasifikasi biner segar/busuk.
   14–17 masih area kerja dan belum berisi eksperimen final.
 - `models/model_terbaik.keras` adalah baseline dari Proyek 1, bukan model final
   UAS.
-- `frontend/` berisi antarmuka Flutter Web. Backend API Proyek 2 belum dibuat,
-  jadi frontend belum dapat menghasilkan prediksi Proyek 2 sampai backend
-  dihubungkan ke model final.
 
 ## Struktur paket
 
@@ -33,7 +29,6 @@ notebooks/
   proyek2.ipynb            # Satu notebook: EDA/pipeline + area kerja UAS
 models/
   model_terbaik.keras      # Baseline MobileNetV2 Proyek 1 (jangan ditimpa)
-frontend/                  # Flutter Web; backend Proyek 2 belum dibuat
 docs/                      # Draf konsultasi dan rencana video
 laporan/                   # Kerangka laporan akhir
 results/
@@ -58,19 +53,13 @@ resmi sebelum pengumpulan; dokumen lama menulis “Percaya Mendrova” dan
 | Carlos Leonardo J. Dongoran | Integrasi, EDA, input pipeline dan koordinasi | `proyek2.ipynb`, README, integrasi laporan/video |
 | Joni Fernando | Fine-tuning MobileNetV2 dan tuning learning rate, dropout, serta jumlah layer backbone yang dibuka | Kerjakan pada bagian 14 `proyek2.ipynb`; isi tabel tuning, simpan model terbaik ke `models/`, dan tulis bagian metode/tuning |
 | Matthew Rivandi | Melatih EfficientNetB0 dengan konfigurasi sebanding; membandingkan akurasi, loss, gap train-validation, jumlah parameter, dan waktu latih | Kerjakan pada bagian 15 `proyek2.ipynb`; isi tabel perbandingan dan bagian laporan arsitektur |
-| Yohanes Cornelius Willfredi Simanjuntak | Evaluasi akhir test (accuracy, precision, recall, F1, confusion matrix), LIME wajib, Grad-CAM pelengkap, dan analisis kesalahan | Kerjakan pada bagian 16 `proyek2.ipynb`; tambahkan grafik dan bagian laporan evaluasi/XAI menggunakan model terbaik Joni atau Matthew |
-| Percaya Mendrofa | Leave-one-fruit-out klasifikasi segar/busuk: latih pada tujuh jenis buah, uji pada buah yang ditahan; buat split dari `split.csv`, cek kebocoran, dan analisis buah tersulit | Kerjakan pada bagian 17 `proyek2.ipynb`; isi tabel hasil generalisasi dan bagian laporan keterbatasan dataset |
+| Yohanes Cornelius Willfredi Simanjuntak | Evaluasi akhir test (accuracy, precision, recall, F1, confusion matrix), SHAP dan/atau LIME sesuai RTM, serta analisis kesalahan | Kerjakan pada bagian 16 `proyek2.ipynb`; tambahkan grafik dan bagian laporan evaluasi/XAI menggunakan model terbaik Joni atau Matthew |
+| Percaya Mendrofa | Pembagian tugas Proyek 2 | Kontribusi mengikuti pembagian tugas kelompok |
 
 Setiap pemilik notebook mengisi hasilnya sendiri dan mengirimkan perubahan
 melalui pull request atau folder Drive bersama. Jangan menimpa model baseline.
 Hanya koordinator yang menggabungkan versi final setelah notebook terkait
 berhasil dijalankan.
-
-**Aturan eksperimen LOFO:** evaluasi dilakukan delapan kali, setiap iterasi
-menahan satu jenis buah sebagai test (kedua label segar/busuk tetap ada), dan
-melatih hanya pada tujuh jenis lainnya. Gambar dari jenis buah yang ditahan
-tidak boleh masuk train maupun validation pada iterasi itu. Model LOFO
-terpisah dari model 16-kelas dan tidak menggantikan evaluasi test final.
 
 ## Persiapan data dan model
 
@@ -113,27 +102,6 @@ kosong; tambahkan dan jalankan eksperimen di bagian yang sesuai pembagian
 tugas. Jangan menganggap notebook sudah menghasilkan model Proyek 2 sebelum
 bagian tersebut diimplementasikan. Notebook Proyek 1 di folder `nyawit_Proyek1`
 tetap terpisah dan tidak perlu diubah untuk menjalankan proyek ini.
-
-## Frontend demo (Flutter Web)
-
-Frontend berada di `frontend/`. Antarmuka dibuat dengan Flutter Web: pengguna
-memilih gambar, mengirimkannya ke API melalui `POST /api/predict`, lalu melihat
-tiga prediksi teratas. Aplikasi juga menyediakan riwayat lokal dan unduhan CSV.
-Frontend tidak menjalankan model sendiri; backend/API Proyek 2 memang belum
-dibuat dan akan ditambahkan setelah model serta format API ditetapkan.
-
-Untuk memeriksa tampilan lokal tanpa backend, jalankan aplikasi Flutter:
-
-```powershell
-cd frontend
-flutter pub get
-flutter run -d chrome --web-port 5001
-```
-
-Tanpa backend, fitur pemilihan/pratinjau gambar dapat diperiksa tetapi prediksi
-belum tersedia. Setelah API Proyek 2 siap, jalankan dengan
-`--dart-define=API_BASE_URL=<alamat-api>` sesuai petunjuk di
-[frontend/README.md](frontend/README.md).
 
 ## Menjalankan di Google Colab
 
@@ -181,12 +149,3 @@ topik belum dianggap disetujui. Pembagian segmen video dan checklist
 penggabungan ada di `docs/rencana_video.md`. Unggah video final ke `video/`
 setelah tiap anggota merekam bagiannya.
 
-## Daftar sebelum pengumpulan
-
-- [ ] Dosen menyetujui topik, dataset, arsitektur, dan rencana eksperimen.
-- [ ] Bagian 1–13 notebook berjalan pada data yang sama dan output tidak tertukar.
-- [ ] Model final dipilih berdasarkan validation; evaluasi test tercatat sekali.
-- [ ] README, laporan ilmiah, pembagian tugas, dan interpretasi dilengkapi.
-- [ ] Setiap anggota muncul dan menjelaskan kontribusinya dalam video.
-- [ ] Pastikan identitas/ejaan anggota benar; isi semua bagian yang masih kosong.
-- [ ] Paket akhir bernama `Kelompok 2_IF-A_Proyek2`.
