@@ -1,0 +1,1 @@
+experiment,model,backbone,augmentation,input_size,batch_size,learning_rate,unfreeze_layers,best_epoch,val_accuracy,val_loss,test_accuracy,macro_precision,macro_recall,macro_f1,notes

@@ -1,0 +1,21 @@
+data/raw/*
+!data/raw/.gitkeep
+data/processed/Fruits Dataset/
+data/processed/gambar_dibuang.csv
+data/processed/bobot_kelas.json
+models/model_finetuned.keras
+models/model_efficientnetb0.keras
+results/figures/*
+!results/figures/.gitkeep
+results/tables/*
+!results/tables/.gitkeep
+!results/tables/hasil_eksperimen.csv
+video/*
+!video/.gitkeep
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+Thumbs.db
+Desktop.ini
