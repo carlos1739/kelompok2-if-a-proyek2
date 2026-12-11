@@ -1,0 +1,11 @@
+METODE DAN TUNING
+
+Fine-tuning dilakukan pada MobileNetV2 dengan bobot awal ImageNet dalam dua tahap. Tahap pertama melatih lapisan klasifikasi dengan backbone dibekukan. Tahap kedua membuka sejumlah layer teratas backbone, sementara BatchNormalization tetap dibekukan. Pencarian dilakukan bertahap pada jumlah layer yang dibuka (20, 40, 60), learning rate (1e-5, 3e-5, 1e-4), dan dropout (0,2; 0,3; 0,5). Konfigurasi dipilih berdasarkan validation loss terkecil dan test set tidak digunakan.
+
+HASIL
+
+Konfigurasi terbaik membuka 40 layer dengan learning rate 1e-05 dan dropout 0,2. Model ini mencapai validation accuracy 98,11% dan validation loss 0,0437 pada epoch ke-10 tahap fine-tuning. Model dengan backbone beku terbaik mencapai validation accuracy 96,63% dan validation loss 0,1193. Setelah fine-tuning, validation accuracy naik (+1.47 poin persentase) dan validation loss lebih kecil. Selisih train accuracy dan validation accuracy sebesar +1.76 poin persentase; train accuracy diukur pada data yang diaugmentasi dan dengan dropout aktif.
+
+KETERBATASAN
+
+Pencarian bertahap tidak mencoba semua kombinasi, setiap konfigurasi hanya dijalankan dengan satu seed, dan validation set berjumlah 475 gambar sehingga selisih kecil antarkonfigurasi belum tentu bermakna. Model terbaik disimpan sebagai models/mobilenetv2_finetune_terbaik.keras tanpa menimpa baseline.
