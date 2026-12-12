@@ -1,0 +1,4 @@
+Model,Layer dibuka,LR fine-tuning,Dropout,Epoch terbaik,Train acc,Val acc,Val loss,Gap train-val (poin),Param total,Param trainable,Waktu head (dtk),Waktu fine-tune (dtk),Waktu total (dtk)
+MobileNetV2 (terbaik Bagian 14),40,1e-05,0.2,10,0.998645007610321,0.9810526371002197,0.04369034245610237,1.7592370510101318,2278480,1683856,147,193,340
+EfficientNetB0 (konfigurasi sama),40,1e-05,0.2,9,0.9995483160018921,0.9894737005233765,0.03787695989012718,1.0074615478515625,4070067,2058016,239,313,552
+"EfficientNetB0 (terbaik, lr disetel)",40,1e-04,0.2,7,1.0,0.9936842322349548,0.018165184184908867,0.6315767765045166,4070067,2058016,239,318,557
