@@ -1,5 +1,6 @@
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/*.zip
 data/processed/Fruits Dataset/
 data/processed/gambar_dibuang.csv
 data/processed/bobot_kelas.json
