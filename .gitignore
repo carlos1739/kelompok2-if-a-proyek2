@@ -8,9 +8,11 @@ models/model_finetuned.keras
 models/model_efficientnetb0.keras
 results/figures/*
 !results/figures/.gitkeep
+!results/figures/leave_one_fruit_out_metrik.png
 results/tables/*
 !results/tables/.gitkeep
 !results/tables/hasil_eksperimen.csv
+!results/tables/hasil_leave_one_fruit_out.csv
 video/*
 !video/.gitkeep
 .venv/
